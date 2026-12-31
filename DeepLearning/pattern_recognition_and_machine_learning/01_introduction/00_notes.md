@@ -1,5 +1,6 @@
 ## 1.1 예시 다항식 곡선 피팅
 
+
 목표는 훈련 집합들을 이용해서 어떤 새로운 입력값 $\hat x$가 주어졌을 때 타깃 변수 $\hat t$를 예측하는 것이다.
 
 관측된 값들은 노이즈로 인해 변질되어 있어 각각 주어진 $\hat x$에 대해 어떤 값이 적합한 $\hat t$인지 불확실하다.
@@ -134,8 +135,7 @@ $P'(x) = p(x)$
 #### sum rule
 
 $$
-P(x) = \int p(x, y) dy)
-
+P(x) = \int p(x, y) dy
 $$
 
 #### product rule
@@ -149,25 +149,31 @@ $$
 $p(x)$ 하에 $f(x)$의 평균을 expectation $\mathbb E[f]$ 라고 한다.
 
 #### 이산 분포
+
 $$
 \mathbb E[f] = \sum_x p(x)f(x) dx
 $$
+
 #### 연속 분포
+
 $$
 \mathbb E[f] = \int p(x)f(x) dx
 $$
 
 유한한 N개의 포인트 유한한 합산의 경우
+
 $$
 \mathbb E[f] \simeq {1\over N}\sum_1^Nf(x_n)
 $$
 
 #### conditional expectation
+
 $$
 \mathbb E_x[f|y] = \sum_x p(x|y) f(x)
 $$
 
 #### $f(x)$의 variance
+
 $$
 \begin{align}
 \text{var}[f] &= \mathbb E [f(x) - \mathbb E[f(x)]^2] \\
@@ -176,6 +182,7 @@ $$
 $$
 
 #### 두 확률 변수 $x, y$에 대한 covariance
+
 $$
 \begin{align}
 \text{cov}[x, y] &= \mathbb E_{xy}[(\mathbf x - \mathbb E[\mathbf x])(\mathbf y - \mathbb E[\mathbf y])] \\
@@ -184,6 +191,46 @@ $$
 $$
 
 벡터 $\mathbb x$의 구성 원소간의 공분산을 고려하는 경우
+
 $$
-\text{cov}[\mathbf x] \equiv \text{cov}[\mathbf x, \mathbf x]
+\text{cov}[\mathbf x] \equiv \text{cov}[\mathbf x, \mathbf  x]
 $$
+
+### 1.2.3 베이지안 확률
+
+베이지안 정리는 관측값들을 이용하여 사전 확률을 사후 확률로 바꾼다.
+
+데이터를 관측하기 전의 $\mathbf w$에 대한 우리의 가정을 사전 확률 분포 $p(\mathbf w)$로 표현한다.
+
+관측된 데이터 $\mathcal D=\{t_1, t_2, ..., t_n\}$을 조건부 확률 $p(\mathcal D|\mathbf w)$ 로써 작용한다.
+
+이 경우, 베이지안 정리는 다음의 형태를 띈다.
+
+$$
+p(\mathbf w|\mathcal D) = {p(\mathcal D|\mathbf w)p(\mathbf w)\over p(\mathcal D)}
+$$
+
+사후 확률 $p(\mathbf w|\mathcal D)$는 $\mathcal D$를 관측한 후의 $\mathbf w$의 불확실성이다.
+
+$p(\mathcal D|\mathbf w)$는 $\mathcal D$를 바탕으로 계산된다.
+
+이 값은 $\mathbf w$의 함수로 볼 수 있으며, likelihood function 가능도 함수라고 한다. $\mathbf w$에 대해 관측된 $\mathcal D$가 얼마나 그렇게 나타날 가능성이 있는지 포현한다.
+
+$p(\mathcal D|\mathbf w)$는 확률 분포가 아니며 $\mathbf w$에 대해 적분해도 1이 될 필요가 없다.
+
+가능도 함수에 대한 정의를 바탕으로 베이지안 정리를 다음처럼 나타낼 수 있다.
+
+$$
+\text{Posterior} \propto \text{Likelihood} \times \text{Prior}
+$$
+
+$p(\mathcal D)$ 는 $p(\mathbf w|\mathcal D)$ 가 확률 분포가 되시위해 적분값을 1로 만들어주기 위한 정규화 상수
+
+양변을 $\mathbf w$에 대해 적분하면, $p(\mathcal D)$를 사전확률과 가능도 함수로 표현할 수 있다.
+
+$$
+p(\mathcal D) = \int p(\mathcal D|\mathbf w)p(\mathbf w)d\mathbf w
+$$
+
+가능도 함수 $p(\mathcal D|\mathbf w)$는 베이지안 확률 관점과 빈도적 확률 관점에서 각각 중요한 역할을 차지한다.
+
