@@ -234,3 +234,76 @@ $$
 
 가능도 함수 $p(\mathcal D|\mathbf w)$는 베이지안 확률 관점과 빈도적 확률 관점에서 각각 중요한 역할을 차지한다.
 
+### 1.2.4 가우시안 분포
+
+Gaussian distribution, normal distribution
+
+$$
+\mathcal N(x|\mu, \sigma) = {1\over\sqrt{2\pi \sigma^2}}\exp{\left(-{(x-\mu)^2\over 2\sigma^2}\right)}
+$$
+* $\mu$: mean
+* $\sigma^2$: variance
+* $\sigma$: standard deviation
+* $\beta$ = ${1\over \sigma^2}$: precision 
+
+$$
+\mathcal N(x|\mu, \sigma) > 0
+$$
+$$
+\int^\infty_{-\infty}\mathcal N(x|\mu, \sigma) dx = 1
+$$
+$$
+\mathbb E[x] = \int^\infty_{-\infty} \mathcal N(x|\mu, \sigma) x dx = \mu
+$$
+$$
+\mathbb E[x^2] = \int^\infty_{-\infty} \mathcal N(x|\mu, \sigma) x^2 dx = \sigma^2 + \mu^2
+$$
+$$
+\text{var}[x] = \mathbb E[x^2] - \mathbb E[x]^2 = \mu
+$$
+
+연속 변수로 이루어진 $D$차원 벡터 $\mathbf x$에 대한 가우시안 분포
+$$
+\mathcal N(\mathbf x|\boldsymbol{\mu}, \boldsymbol \Sigma^2) = {1\over (2\pi)^{D/2}}\exp\left(-{1\over2} (\mathbf x - \boldsymbol \mu)^T\boldsymbol\Sigma^{-1}(\mathbf x - \boldsymbol \mu)\right)
+$$
+* $\boldsymbol\mu$: $D$차원 평균값
+* $\boldsymbol\Sigma$: $D\times D$차원 공분산
+* $|\boldsymbol\Sigma|$: $\boldsymbol\Sigma$의 행렬식
+
+같은 분포에서 독립적으로 추출된 데이터 포인터 들을 independent and identically distributed. i.i.d 라고 한다.
+두 독립 사건의 결합 확률은 각 사건의 주변 확률의 곱이므로, $\mathbf x$는 i.i.d이고, $\mu, \sigma^2$이 주어졌을때, 조건부 확률은 다음과 같다.
+$$
+p(\mathbf x|\mu, \sigma^2) = \prod^N_{n=1}\mathcal N(x_n|\mu, \sigma^2)
+$$
+$\mu, \sigma^2$의 함수로 보면 위 식은 가우시안 분포의 가능도 함수에 해당한다.
+
+로그 가능도 함수는 다음과 같이 나타난다.
+$$
+\ln p(\mathbf x|\mu, \sigma^2) = -{1\over 2\sigma^2} \sum^N_{n=1}(x_n-\mu)^2 - {N\over2}\ln \sigma^2 - {N\over 2}\ln(2\pi)
+$$
+
+$\mu$에 대해 최대 가능도 해는 다음과 같다
+$$
+\mu_{\text{ML}} = {1\over N}\sum^N_{n=1}x_n
+$$
+이는 관찰된 값 $\{x_n\}$의 평균인 표본 평균이다.
+
+$\sigma^2$에 대해 최대 가능도 해는 다음과 같다.
+$$
+\sigma^2_{\text{ML}} = {1\over N}\sum^N_{n=1}(x_n-\mu_{\text{ML}})^2
+$$
+이는 표본 평균에 대해 계산된 표본 분산이다.
+
+$$
+\mathbb E[\mu_{\text{ML}}] = \mu 
+$$
+$$
+\mathbb E[\sigma^2_{\text{ML}}] = \left({N-1\over N}\right)\sigma^2
+$$
+
+최대 가능도 추정으로 평균은 올바르게 구할 수 있지만, 분산은 $(N-1)/N$안큼 과소 평가하게 된다.
+
+불편 표본 분산
+$$
+\tilde \sigma ^2 = {N-1 \over N}\sigma^2_{\text{ML}} = {1\over N-1}\sum^N_{n=1}(x_n-\mu_{\text{ML}})^2 
+$$
